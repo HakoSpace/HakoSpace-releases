@@ -29,19 +29,32 @@
 ### See it in action
 
 <p align="center">
-  <img src="assets/chat-live-reactions.gif" alt="Real-time chat in #general: a message appears without refreshing, then reactions are added and a reply with an @mention arrives." width="400">
-  <img src="assets/voice-join-speaking.gif" alt="Joining the Lounge voice channel: Maya appears in the sidebar next to Sam and Kenji, Kenji's tile glows green while he speaks, then Maya mutes her microphone." width="400">
-  <img src="assets/voice-screenshare.gif" alt="Kenji starts a screen share in the Game Night voice channel; Maya clicks to load it and the shared picture fills the stage." width="400">
+  <img src="assets/chat-live-reactions.gif" alt="Real-time chat in #general: a message appears without refreshing, then reactions are added and a reply with an @mention arrives." width="720"><br>
+  <sub>Real-time messages, reactions and replies</sub>
+</p>
+
+<p align="center">
+  <img src="assets/voice-join-speaking.gif" alt="Joining the Lounge voice channel: Maya appears in the sidebar next to Sam and Kenji, Kenji's tile glows green while he speaks, then Maya mutes her microphone." width="720"><br>
+  <sub>Joining a voice channel</sub>
+</p>
+
+<p align="center">
+  <img src="assets/voice-screenshare.gif" alt="Kenji starts a screen share in the Game Night voice channel; Maya clicks to load it and the shared picture fills the stage." width="720"><br>
+  <sub>Screen sharing in a voice channel</sub>
 </p>
 
 <table align="center">
   <tr>
-    <td align="center"><img src="assets/dm-conversation.webp" alt="A direct message conversation with a replied message, a shared photo, a reaction, and voice and video call buttons." height="90"><br><sub>Direct messages</sub></td>
-    <td align="center"><img src="assets/voice-video-grid.webp" alt="The Lounge voice channel with four members' cameras on in a video grid." height="90"><br><sub>Video grid</sub></td>
-    <td align="center"><img src="assets/forum-list.webp" alt="A forum channel with filter tabs, a New Post button, and a list of posts with tags and reply counts." height="90"><br><sub>Forum channels</sub></td>
-    <td align="center"><img src="assets/chat-notifications.webp" alt="The Notifications panel listing mentions, next to the Direct Messages list with an unread badge." height="90"><br><sub>Notifications</sub></td>
-    <td align="center"><img src="assets/chat-stickers-picker.webp" alt="The sticker picker above the message box with Recent, Favorites, Mine and All tabs." height="90"><br><sub>Stickers</sub></td>
-    <td align="center"><img src="assets/theme-compare.webp" alt="The same #general view in four themes, each with its own background image and see-through panels." height="90"><br><sub>Themes</sub></td>
+    <td align="center" width="50%"><img src="assets/dm-conversation.webp" alt="A direct message conversation with a replied message, a shared photo, a reaction, and voice and video call buttons." width="334"><br><sub>Direct messages</sub></td>
+    <td align="center" width="50%"><img src="assets/voice-video-grid.webp" alt="The Lounge voice channel with four members' cameras on in a video grid." width="334"><br><sub>Video grid</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="assets/forum-list.webp" alt="A forum channel with filter tabs, a New Post button, and a list of posts with tags and reply counts." width="334"><br><sub>Forum channels</sub></td>
+    <td align="center" width="50%"><img src="assets/chat-notifications.webp" alt="The Notifications panel listing mentions, next to the Direct Messages list with an unread badge." width="334"><br><sub>Notifications</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="assets/chat-stickers-picker.webp" alt="The sticker picker with a search field, the Recent, Favorites, Mine, All and Built-in tabs, and a grid of stickers." width="334"><br><sub>Stickers</sub></td>
+    <td align="center" width="50%"><img src="assets/theme-compare.webp" alt="The same #general view in four themes, each with its own background image and see-through panels." width="334"><br><sub>Themes</sub></td>
   </tr>
 </table>
 
