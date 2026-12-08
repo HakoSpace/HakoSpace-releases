@@ -27,7 +27,7 @@
 # NOTE: base images are pinned by digest below for reproducibility; the
 # human-readable tag is kept on the line for readability. Refresh digests
 # with `docker pull <image>:<tag> && docker inspect --format '{{index .RepoDigests 0}}' <image>:<tag>`.
-FROM node:22-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee AS frontend
+FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS frontend
 WORKDIR /build/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
@@ -63,7 +63,7 @@ RUN VERSION=$(cat /tmp/VERSION 2>/dev/null || echo dev) && \
     CGO_ENABLED=1 go build -ldflags "-s -w -X main.Version=$VERSION -X main.Protocol=$PROTOCOL -X main.Edition=Community" -o /hako .
 
 # Stage 3: Minimal runtime
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 # tini = PID 1 for clean signal handling + zombie reaping (the server shells out
 # for backups / AI bash mode). curl is used by the HEALTHCHECK and ACME paths.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl tini && rm -rf /var/lib/apt/lists/*
