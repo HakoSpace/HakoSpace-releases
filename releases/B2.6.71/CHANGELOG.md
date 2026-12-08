@@ -15,6 +15,7 @@ This version fixes several security issues. We recommend updating. What changes:
   - It now offers IPv4 UDP relays only. Clients that explicitly ask for an IPv6 or TCP relay are refused; browsers don't normally ask for these, so calls aren't affected.
   - STUN requests with attributes it doesn't support are answered with error 420, which some NAT testing tools show.
   - Its warning and error log lines are limited to 10 a minute for each kind; the rest are summarized in one line (`… left out in the last 1m0s …`).
+  - Relays were checked with Chromium-based browsers. If people call through the built-in TURN server from Firefox or Safari, check a call once after updating.
 
 ## Signing in and accounts
 
@@ -53,7 +54,7 @@ This version fixes several security issues. We recommend updating. What changes:
 
 ## Server settings
 
-- **Saving built-in TURN settings.** (#474) Saving a TURN setting without changing it no longer restarts TURN. If a new port or address can't be used, for example because another program is using the port, you see "Couldn't apply this TURN setting, so it wasn't saved and TURN keeps its previous settings." The setting stays at its previous value and TURN keeps running; before, the save succeeded and TURN stopped. The port must be a number from 1 to 65535. If TURN is running but its TCP listener couldn't start, the panel says so; press **Save** on the port again, even without changing it, to retry.
+- **Saving built-in TURN settings.** (#474) Saving a TURN setting without changing it no longer restarts TURN. If a new port or address can't be used, for example because another program is using the port, you see "Couldn't apply this TURN setting, so it wasn't saved and TURN keeps its previous settings." The setting stays at its previous value and TURN keeps running; before, the save succeeded and TURN stopped. The port must be a number from 1 to 65535. Saving a hostname that needs a DNS lookup can take up to 10 seconds. If TURN is running but its TCP listener couldn't start, the panel says so; press **Save** on the port again, even without changing it, to retry.
 - **TURN port in the panel.** (#483) The panel shows the port the server is actually using. If the port stored in the database isn't valid, the panel says the server is using 3478 for now and that saving writes the port shown; the database isn't changed until then, and the server logs a warning at startup. When an external relay (`TURN_URL`) is in use, the panel explains that the port is for the built-in TURN server.
 - **Backups and TURN.** (#483) A backup now waits for a TURN setting that's being applied, so it never contains a value that wasn't confirmed.
 - **Audit log.** (#471) Entries about IP bans, invite codes and test email recipients now show the full value instead of a shortened one.
@@ -73,7 +74,8 @@ This version fixes several security issues. We recommend updating. What changes:
 ## Notes
 
 - Update the server to get most of these changes. Also update the desktop app: it moves to Electron 45.5.0 (Chromium 156.0.8078.109), its own windows get the new corners, and it includes a rebuilt game HUD. The HakoCap screen capture engine is the same as in B2.6.70.
-- After the server is updated, reload web pages and desktop app windows that were already open so they get the new web client; tabs still on the old web client keep the old behavior.
+- After the server is updated, reload web pages and desktop app windows that were already open so they get the new web client. Tabs still on the old web client keep the old behavior, and favorite users or pinned direct messages added in them are lost the next time they load.
 - The first time the new version loads in a browser, drafts of new forum posts saved before the update are removed, and the existing favorite users and pinned direct messages go to the account signed in at that moment, or are cleared if no one is signed in.
 - The first start after the update moves the built-in Light theme to the new colors, unless an admin has changed it; there's nothing to do by hand.
+- If you go back to an earlier version, restore the backup you made before updating; not everything is guaranteed to work after going back without it. For example, an earlier web client doesn't show favorite users and pinned direct messages; they come back when you update again, but changes made in between are lost.
 - Docker image: `ghcr.io/hakospace/hako:B2.6.71-pre`, also tagged `:pre`. Its base images (`node:22-slim`, `debian:bookworm-slim`) are updated.
