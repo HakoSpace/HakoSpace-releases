@@ -94,11 +94,15 @@ LABEL org.opencontainers.image.title="HakoSpace" \
 RUN useradd --system --uid 10001 --user-group --home-dir /app --shell /usr/sbin/nologin hako
 
 WORKDIR /app
-COPY --from=backend /hako .
+# --chown sets the owner while the binary is written into its layer. Do NOT
+# `chown -R /app` in a later RUN: changing a file's metadata copies the whole
+# file into a new layer, which stored the ~50 MB binary twice in the image.
+COPY --from=backend --chown=10001:10001 /hako .
 # Licence and third-party notices travel with the image (EULA §14.1: the notices
 # file is "distributed with the software"). Standard Debian doc location.
 COPY LICENSE THIRD_PARTY_NOTICES /usr/share/doc/hakospace/
-RUN mkdir -p /app/data && chown -R 10001:10001 /app
+# Non-recursive on purpose (see above): only the two directories, never the binary.
+RUN mkdir -p /app/data && chown 10001:10001 /app /app/data
 
 # HAKO_RUNTIME=docker marks this as container-managed: the server disables the
 # admin panel's in-app self-update (containers update by image pull, not by
