@@ -44,7 +44,7 @@ COPY desktop/src/hudSettings.ts /build/desktop/src/hudSettings.ts
 RUN npm run build
 
 # Stage 2: Build backend
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS backend
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS backend
 RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev && rm -rf /var/lib/apt/lists/*
 WORKDIR /build/server
 COPY server/go.mod server/go.sum ./
