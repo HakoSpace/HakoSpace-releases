@@ -1,0 +1,9 @@
+version: 2.6.75
+files:
+  - url: desktop-hakospace-windows-amd64-setup-B2.6.75.exe
+    sha512: ml7flxXyBVk5yU2lvR+AvCVDHrimHlYh5zUIilLrpjquE36vsGhETvlpNEkIeqInlOqNl3RTleFNGern+a+p4w==
+    size: 139432023
+path: desktop-hakospace-windows-amd64-setup-B2.6.75.exe
+sha512: ml7flxXyBVk5yU2lvR+AvCVDHrimHlYh5zUIilLrpjquE36vsGhETvlpNEkIeqInlOqNl3RTleFNGern+a+p4w==
+releaseDate: '2026-12-18T02:48:42.000Z'
+buildId: '32b6d5f2'
