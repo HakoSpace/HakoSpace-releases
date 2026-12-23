@@ -27,7 +27,7 @@
 # NOTE: base images are pinned by digest below for reproducibility; the
 # human-readable tag is kept on the line for readability. Refresh digests
 # with `docker pull <image>:<tag> && docker inspect --format '{{index .RepoDigests 0}}' <image>:<tag>`.
-FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS frontend
+FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS frontend
 WORKDIR /build/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
