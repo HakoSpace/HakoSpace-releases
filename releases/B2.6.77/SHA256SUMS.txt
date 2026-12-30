@@ -1,0 +1,6 @@
+a27e6c8d2dd79f6e924beb809534a7e0a0a9a435f755d84904ce22f8fbff9703  desktop-hakospace-linux-amd64-B2.6.77.AppImage
+a1b454669facdb2006f0ec017b607bee7a961d7be21a3cd0b7cb7a3a5868bbc4  desktop-hakospace-windows-amd64-portable-B2.6.77.exe
+ecd5a719e232926a0ab7a56f6239fc8aa64efaf22039a03822fed9bcc91ddb8d  desktop-hakospace-windows-amd64-setup-B2.6.77.exe
+24a1a283b2e226fa45c6d4980ffc9254f0f435c8a977c24b281f89084ae88278  latest.yml
+78ced9f4d1a53d205767fffe294064e7027de74416967b239d3656e481220a38  server-hakospace-linux-amd64-B2.6.77
+be1b88cab9ef2dfb629152c75d94cd91321ba186607ce4da86261b50d86cb56e  server-hakospace-windows-amd64-B2.6.77.exe

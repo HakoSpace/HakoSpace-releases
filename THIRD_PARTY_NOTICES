@@ -118,6 +118,11 @@ highlight.js            BSD-3-Clause  (c) 2006 Ivan Sagalaev
 lucide-react            ISC      (c) 2022 Lucide Contributors
                                  (Lucide is derived from Feather, (c) 2013-2022 Cole Bemis)
 @xterm/xterm and addons MIT      (c) 2017- The xterm.js authors
+@codemirror/* (state, view, commands, autocomplete, language, lang-sql,
+               streamparser),
+@lezer/* (common, highlight, lr), style-mod, crelt, w3c-keyname,
+@marijn/find-cluster-break
+                        MIT      (c) 2016- Marijn Haverbeke and others
 @timephy/rnnoise-wasm   Apache-2.0 (wrapper). The wrapper vendors the upstream
                                  RNNoise library, which is BSD-3-Clause (upstream):
                                  (c) 2017-2018 Mozilla; (c) Jean-Marc Valin; Xiph.Org Foundation

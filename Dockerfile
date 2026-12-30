@@ -27,9 +27,12 @@
 # NOTE: base images are pinned by digest below for reproducibility; the
 # human-readable tag is kept on the line for readability. Refresh digests
 # with `docker pull <image>:<tag> && docker inspect --format '{{index .RepoDigests 0}}' <image>:<tag>`.
-FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS frontend
+FROM node:22-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS frontend
 WORKDIR /build/frontend
 COPY frontend/package.json frontend/package-lock.json ./
+# `npm ci` runs patch-package (postinstall), which needs the patches. Without
+# this directory it finds nothing to apply and succeeds, shipping unpatched code.
+COPY frontend/patches ./patches/
 RUN npm ci
 COPY frontend/ ./
 # vite.config.ts reads ../VERSION and ../PROTOCOL_VERSION (repo root = /build);
@@ -63,7 +66,7 @@ RUN VERSION=$(cat /tmp/VERSION 2>/dev/null || echo dev) && \
     CGO_ENABLED=1 go build -ldflags "-s -w -X main.Version=$VERSION -X main.Protocol=$PROTOCOL -X main.Edition=Community" -o /hako .
 
 # Stage 3: Minimal runtime
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 # tini = PID 1 for clean signal handling + zombie reaping (the server shells out
 # for backups / AI bash mode). curl is used by the HEALTHCHECK and ACME paths.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl tini && rm -rf /var/lib/apt/lists/*
